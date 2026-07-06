@@ -12,6 +12,15 @@
     .muted { color: #888; font-size: 14px; }
     .consent { background: #f5f7fa; border: 1px solid #d8dee6; border-radius: 8px;
                padding: 16px 20px; margin: 20px 0; font-size: 15px; }
+    form { background: #ffffff; border: 1px solid #d8dee6; border-radius: 8px; padding: 20px; margin: 20px 0; }
+    label { display: block; margin-bottom: 14px; font-weight: 600; }
+    input[type=text], input[type=tel] { display: block; width: 100%; max-width: 360px; padding: 8px 10px;
+           margin-top: 4px; border: 1px solid #b9c2cc; border-radius: 6px; font-size: 15px; font-weight: 400; }
+    .checkline { display: flex; gap: 10px; align-items: flex-start; font-weight: 400; }
+    .checkline input { margin-top: 5px; }
+    button { background: #1a2634; color: #fff; border: 0; border-radius: 6px; padding: 10px 22px;
+             font-size: 15px; font-weight: 600; cursor: pointer; }
+    .fineprint { color: #667; font-size: 13px; margin-top: 12px; }
   </style>
 </head>
 <body>
@@ -25,28 +34,40 @@
   opted in. Messages are informational only. Nothing is marketed or sold, and enrollment is
   not available to the general public.</p>
 
-  <h2>How opt-in works</h2>
-  <p>Enrollment is limited to members of the operator's household. To opt in, a household
-  member:</p>
-  <ol>
-    <li>Reads this page, the <a href="./terms.html">SMS Terms &amp; Conditions</a>, and the
-        <a href="./privacy.html">Privacy Policy</a>;</li>
-    <li>Gives the account owner explicit written consent (a signed consent note, or a text or
-        email stating they agree to receive the messages) for their mobile number to be added;</li>
-    <li>Is added by the account owner to the program's private recipient list and receives a
-        one-time subscription confirmation message.</li>
-  </ol>
+  <h2>Opt in to text messages</h2>
+  <p>Enrollment is limited to members of the operator's household. To opt in, complete the
+  consent form below. Submitting the form sends your written consent to the program operator,
+  who adds your mobile number to the program's private recipient list. You will receive a
+  one-time subscription confirmation message.</p>
 
-  <div class="consent">
-    <strong>Consent disclosure.</strong> By opting in, you agree to receive recurring automated
-    informational text messages from Graburn Bot at the mobile number you provide.
-    <strong>Message frequency:</strong> up to two (2) messages per day.
-    <strong>Message and data rates may apply.</strong> Consent is not a condition of any purchase.
-    Reply <strong>STOP</strong> at any time to cancel, or <strong>HELP</strong> for help
-    (or contact <a href="mailto:andy.tertzakian@gmail.com">andy.tertzakian@gmail.com</a>).
+  <form id="optin" onsubmit="return sendConsent(this)">
+    <label>Full name
+      <input type="text" name="fullname" required autocomplete="name">
+    </label>
+    <label>Mobile number
+      <input type="tel" name="phone" required autocomplete="tel" placeholder="+1 403 555 0123">
+    </label>
+    <label class="checkline">
+      <input type="checkbox" name="consent" required>
+      <span>I agree to receive recurring automated informational text messages (up to two per
+      day) from Graburn Bot at the mobile number provided. Consent is not a condition of any
+      purchase. Message and data rates may apply. Reply <strong>STOP</strong> to cancel at any
+      time, <strong>HELP</strong> for help. I have read the
+      <a href="./terms.html">SMS Terms &amp; Conditions</a> and the
+      <a href="./privacy.html">Privacy Policy</a>.</span>
+    </label>
+    <button type="submit">Submit consent</button>
+    <p class="fineprint">Message frequency: up to 2 messages/day. Message and data rates may
+    apply. Reply STOP to opt out, HELP for help or contact
+    <a href="mailto:andy.tertzakian@gmail.com">andy.tertzakian@gmail.com</a>.
     See the <a href="./terms.html">SMS Terms &amp; Conditions</a> and
-    <a href="./privacy.html">Privacy Policy</a>.
-  </div>
+    <a href="./privacy.html">Privacy Policy</a>.</p>
+  </form>
+  <noscript>
+    <div class="consent">To opt in without JavaScript, email your written consent (full name +
+    mobile number + a statement that you agree to receive the messages) to
+    <strong>andy.tertzakian@gmail.com</strong>.</div>
+  </noscript>
 
   <h2>Program policies</h2>
   <ul>
@@ -56,5 +77,18 @@
 
   <h2>Contact</h2>
   <p><a href="mailto:andy.tertzakian@gmail.com">andy.tertzakian@gmail.com</a></p>
+
+  <script>
+    function sendConsent(f) {
+      var body = "I, " + f.fullname.value + ", consent to receive recurring automated " +
+        "informational text messages (up to 2 per day) from Graburn Bot at " + f.phone.value +
+        ". I have read the SMS Terms & Conditions and Privacy Policy. Message and data rates " +
+        "may apply; reply STOP to cancel, HELP for help.";
+      location.href = "mailto:andy.tertzakian@gmail.com?subject=" +
+        encodeURIComponent("Graburn Bot SMS consent — " + f.fullname.value) +
+        "&body=" + encodeURIComponent(body);
+      return false;
+    }
+  </script>
 </body>
 </html>
